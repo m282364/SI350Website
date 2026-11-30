@@ -15,64 +15,72 @@ $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !e
 </head>
 <body>
 
-<?php if($loggedin): ?>
+<?php if ($loggedin): ?>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-<div class="container-fluid">
-<img src="images/LOGO.png", width = 200px, height = 200px, padding=20px>
-<a class="navbar-brand" href="index.php">Sorelle Ristorante Italiano  </a>
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-<span class="navbar-toggler-icon"></span>
-</button>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <img src="images/LOGO.png" alt="Logo" width="200" height="200" style="padding: 20px;">
+      <a class="navbar-brand" href="index.php">Sorelle Ristorante Italiano</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-<div class="collapse navbar-collapse" id="navbarSupportedContent">
-<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-<li class="nav-item">
-<a class="nav-link active" aria-current="page" href="index.php">Home</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="menu.php">Menu</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="logout.php">Log Out</a>
-</li>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.php">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.php">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="reserve.php">Make a Reservation</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="rewards.php">Rewards</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="logout.php">Log Out</a>
+          </li>
 <?php if (is_admin()): ?><li class="nav-item"><a class="nav-link" href="admin.php">Admin</a></li><?php endif; ?>
-
-</ul>
-</div>
-</div>
-</nav>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
 <?php else: ?>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <img src="images/LOGO.png" alt="Logo" width="200" height="200" style="padding: 20px;">
+      <a class="navbar-brand" href="index.php">Sorelle Ristorante Italiano</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-<div class="container-fluid">
-<img src="images/LOGO.png", width = 200px, height = 200px, padding=20px>
-<a class="navbar-brand" href="index.php">Sorelle Ristorante Italiano  </a>
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-<span class="navbar-toggler-icon"></span>
-</button>
-
-<div class="collapse navbar-collapse" id="navbarSupportedContent">
-<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-<li class="nav-item">
-<a class="nav-link active" aria-current="page" href="index.php">Home</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="menu.php">Menu</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="loginpage.php">Log In</a>
-</li>
-</ul>
-</div>
-</div>
-</nav>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.php">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.php">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="reserve.php">Reservation Times</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="rewards.php">Rewards</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="loginpage.php">Log In</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 <?php endif; ?>
 
 <body>
