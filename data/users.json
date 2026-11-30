@@ -1,0 +1,19 @@
+{
+    "dog": {
+        "email": "dog@gmail.com",
+        "password": "$2y$10$.oaplIigoFwiv4Pdp1NFSOA2tNIvk4U0M0brDkygnQFJ9BulAVKeu",
+        "points": 75,
+        "disabled": false
+    },
+    "admin": {
+        "email": "admin@admin.com",
+        "password": "$2y$10$BXZbCkjEAlUwrhAFFP4\/d.qYyRVOOuY4PQY.1gwUriu.GaWvnoh.C",
+        "points": 9999,
+        "role": "admin"
+    },
+    "cat": {
+        "email": "cat@gmail.com",
+        "password": "$2y$10$zuHEX54vTns06I0hsf7eLO9SCosNmui6tq0PuOvymHipJvzy2rWLC",
+        "points": 25
+    }
+}

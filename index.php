@@ -1,14 +1,17 @@
-<?php 
+<?php
 session_start();
-require_once 'is_admin.php';
-require_once 'user_storage.php';
+require_once "is_admin.php";
+require_once "user_storage.php";
 
-$loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !empty($_SESSION['Username']);
+$loggedin =
+    isset($_SESSION["LoggedIn"]) &&
+    $_SESSION["LoggedIn"] === true &&
+    !empty($_SESSION["Username"]);
 $points = 0;
 
 if ($loggedin) {
     $users = getUsersSafe();
-    $points = $users[$_SESSION['Username']]['points'] ?? 0;
+    $points = $users[$_SESSION["Username"]]["points"] ?? 0;
 }
 ?>
 <!DOCTYPE html>
@@ -51,7 +54,9 @@ if ($loggedin) {
           <li class="nav-item">
             <a class="nav-link" href="logout.php">Log Out</a>
           </li>
-<?php if (is_admin()): ?><li class="nav-item"><a class="nav-link" href="admin.php">Admin</a></li><?php endif; ?>
+<?php if (
+    is_admin()
+): ?><li class="nav-item"><a class="nav-link" href="admin.php">Admin</a></li><?php endif; ?>
         </ul>
       </div>
     </div>
@@ -80,7 +85,7 @@ if ($loggedin) {
             <a class="nav-link" href="reserve.php">Reservation Times</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="rewards.php">Rewards</a>
+            <a class="nav-link" href="registration.php">Register</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="loginpage.php">Log In</a>
@@ -123,3 +128,4 @@ if ($loggedin) {
 
 </body>
 </html>
+

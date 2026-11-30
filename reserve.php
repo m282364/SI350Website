@@ -1,14 +1,22 @@
 <?php
 session_start();
 require_once 'is_admin.php';
+require_once 'user_storage.php';
+
 $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !empty($_SESSION['Username']);
+$points = 0;
+
+if ($loggedin) {
+    $users = getUsersSafe();
+    $points = $users[$_SESSION['Username']]['points'] ?? 0;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reservations - Sorelle Ristorante Italiano</title>
+  <title>Home - Sorelle Ristorante Italiano</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <link type="text/css" rel="stylesheet" href="styles.css">
@@ -29,13 +37,13 @@ $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !e
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="index.php">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.php">Home</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="menu.php">Menu</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="reserve.php">Make a Reservation</a>
+            <a class="nav-link" href="reserve.php">Make a Reservation</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="rewards.php">Rewards</a>
@@ -63,16 +71,16 @@ $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !e
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="index.php">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.php">Home</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="menu.php">Menu</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="reserve.php">Reservation Times</a>
+            <a class="nav-link" href="reserve.php">Reservation Times</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="rewards.php">Rewards</a>
+            <a class="nav-link" href="registration.php">Register</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="loginpage.php">Log In</a>
@@ -81,8 +89,8 @@ $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !e
       </div>
     </div>
   </nav>
-<?php endif; ?>
 
+<?php endif; ?>
 <body>
 
  
@@ -113,7 +121,7 @@ $loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !e
     </form>
     <p id="responseMsg" class="p-co"></p>
   <?php else: ?>
-    <p>You must be logged in to reserve a table. <a href="loginpage.php">Log In</a> or <a href="registration.html">Register</a>.</p>
+    <p>You must be logged in to reserve a table. <a href="loginpage.php">Log In</a> or <a href="registration.php">Register</a>.</p>
   <?php endif; ?>
 
   <hr>

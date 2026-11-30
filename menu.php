@@ -1,33 +1,25 @@
-<?php 
+<?php
 session_start();
 require_once 'is_admin.php';
+require_once 'user_storage.php';
 
-$id = session_id();
+$loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true && !empty($_SESSION['Username']);
+$points = 0;
 
-$loggedin = isset($_SESSION['LoggedIn']) && $_SESSION['LoggedIn'] === true;
+if ($loggedin) {
+    $users = getUsersSafe();
+    $points = $users[$_SESSION['Username']]['points'] ?? 0;
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<meta charset="utf-8">
-<meta name="author" content="Melania Gonzalez">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>View our Menu</title>
-<link type="text/css" rel="stylesheet" href="styles.css">
-<style>
-.table-container { margin-top: 30px; }
-tbody tr { cursor: pointer; }
-.food-thumb {
-width: 60px;
-height: 60px;
-        object-fit: cover;
-        border-radius: 6px;
-}
-td { vertical-align: middle; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Sorelle Ristorante Italiano</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link type="text/css" rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -45,10 +37,10 @@ td { vertical-align: middle; }
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="index.php">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.php">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="menu.php">Menu</a>
+            <a class="nav-link" href="menu.php">Menu</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="reserve.php">Make a Reservation</a>
@@ -79,16 +71,16 @@ td { vertical-align: middle; }
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" href="index.php">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.php">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="menu.php">Menu</a>
+            <a class="nav-link" href="menu.php">Menu</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="reserve.php">Reservation Times</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="rewards.php">Rewards</a>
+            <a class="nav-link" href="registration.php">Register</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="loginpage.php">Log In</a>
