@@ -1,0 +1,12 @@
+{
+    "dog": {
+        "email": "dog@gmail.com",
+        "password": "$2y$10$.oaplIigoFwiv4Pdp1NFSOA2tNIvk4U0M0brDkygnQFJ9BulAVKeu",
+        "points": 0
+    },
+    "admin": {
+        "email": "admin@admin.com",
+        "password": "$2y$10$BXZbCkjEAlUwrhAFFP4\/d.qYyRVOOuY4PQY.1gwUriu.GaWvnoh.C",
+        "points": 0
+    }
+}

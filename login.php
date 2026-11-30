@@ -18,9 +18,21 @@ if (empty($mistakes)) {
     $users = getUsersSafe();
 
     if (isset($users[$name]) && password_verify($pwd, $users[$name]['password'])) {
+        // Block accounts that an admin has disabled
+        if (!empty($users[$name]['disabled'])) {
+            header("Location: loginpage.php");
+            exit;
+        }
+
         $_SESSION['Username'] = $name;
         $_SESSION['LoggedIn'] = true;
-        header("Location: index.php");
+        $_SESSION['Role'] = $users[$name]['role'] ?? 'member';
+
+        if ($_SESSION['Role'] === 'admin') {
+            header("Location: admin.php");
+        } else {
+            header("Location: index.php");
+        }
         exit;
     } else {
         header("Location: loginpage.php");
@@ -40,6 +52,7 @@ if (empty($mistakes)) {
 <!DOCTYPE html>
 <html lang="en">
 <body>
-  <a href="index.php">Go back to homepage</a>
+  <a href="/~m282364/SI350/SI350Website/loginpage.php">Try logging in again</a> |
+  <a href="/~m282364/SI350/SI350Website/index.php">Go back to homepage</a>
 </body>
 </html>
