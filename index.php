@@ -103,23 +103,34 @@ if ($loggedin) {
     <a href="reserve.php">Reserve a Table</a>
     <a href="menu.php">Browse Menu</a>
   </header>
-
+<div style="display: flex; align-items: center; gap: 20px;">
   <h2>Our Story</h2>
   <p>
     At Sorelle Ristorante Italiano, we blend traditional family recipes with modern convenience. Whether you are visiting us for an evening meal or planning ahead from home, our online platform makes dining with us effortless.
   </p>
+ <img src="images/alfredo.jpg" alt="alfredo past image" style="width: 200px;">
+</div>
+<div style="display: flex; align-items: center; gap: 20px;">
+ <img src="images/caprese.jpg"style="width: 200px;">
 
   <h3>Online Reservations</h3>
   <p>Skip the phone call. View real-time table availability as a visitor, or log in as a member to book and manage your reservation directly.</p>
   <a href="reserve.php">View Available Times</a>
-
+</div>
+<div style="display: flex; align-items: center; gap: 20px;">
   <h3>Searchable Menu</h3>
   <p>Explore our authentic Italian dishes with photos and easily search for your favorite pasta, antipasti, or desserts before you arrive.</p>
   <a href="menu.php">Explore the Menu</a>
+   <img src="images/garlic_knots.jpg"style="width: 200px;">
+
+</div>
+<div style="display: flex; align-items: center; gap: 20px;">
+ <img src="images/tiramisu.jpg"  style="width: 200px;">
 
   <h3>Sorelle Loyalty Rewards</h3>
   <p>Log in to your member account to track your spending, check your loyalty points remotely, and unlock milestones toward a free meal.</p>
   <a href="rewards.php">Check Your Points</a>
+  </div>
   <br>
 
   <footer>
