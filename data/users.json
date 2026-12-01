@@ -2,7 +2,7 @@
     "dog": {
         "email": "dog@gmail.com",
         "password": "$2y$10$.oaplIigoFwiv4Pdp1NFSOA2tNIvk4U0M0brDkygnQFJ9BulAVKeu",
-        "points": 75,
+        "points": 100,
         "disabled": false
     },
     "admin": {
@@ -15,5 +15,11 @@
         "email": "cat@gmail.com",
         "password": "$2y$10$zuHEX54vTns06I0hsf7eLO9SCosNmui6tq0PuOvymHipJvzy2rWLC",
         "points": 25
+    },
+    "tester": {
+        "email": "test@gmail.com",
+        "password": "$2y$10$qjLmzsfyyNb3aDGtdrgLwe2f1MiYwVCfaCpTLUsJwcRtoqdP7SyNC",
+        "points": 0,
+        "disabled": false
     }
 }
